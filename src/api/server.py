@@ -148,7 +148,9 @@ def health_check():
     return HealthResponse(
         status="healthy",
         version=settings.VERSION,
-        model_loaded=True,
+        # Report actual GAT model readiness instead of a hard-coded True
+        # so callers know when PyG is unavailable or initialization failed.
+        model_loaded=_model is not None,
         device=str(_device)
     )
 
