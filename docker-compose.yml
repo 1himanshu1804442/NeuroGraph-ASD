@@ -12,16 +12,16 @@ services:
     image: postgres:16-alpine
     container_name: neurograph-postgres
     environment:
-      POSTGRES_USER: neurograph
-      POSTGRES_PASSWORD: neurograph123
-      POSTGRES_DB: neurograph_asd_db
+      POSTGRES_USER: ${POSTGRES_USER:-neurograph}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-neurograph123}
+      POSTGRES_DB: ${POSTGRES_DB:-neurograph_asd_db}
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U neurograph -d neurograph_asd_db"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-neurograph} -d $${POSTGRES_DB:-neurograph_asd_db}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -70,9 +70,9 @@ services:
       - "8080:8080"
     environment:
       - SPRING_PROFILES_ACTIVE=prod
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/neurograph_asd_db
-      - SPRING_DATASOURCE_USERNAME=neurograph
-      - SPRING_DATASOURCE_PASSWORD=neurograph123
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/${POSTGRES_DB:-neurograph_asd_db}
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER:-neurograph}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD:-neurograph123}
       - AI_ENGINE_URL=http://ai-engine-python:8000
       - FASTAPI_URL=http://ai-engine-python:8000
       - SERVER_PORT=8080
@@ -82,7 +82,7 @@ services:
       ai-engine-python:
         condition: service_started
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8080/api/health || exit 1"]
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/api/v1/health || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 3

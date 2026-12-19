@@ -12,7 +12,7 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791.svg?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL_3D-000000.svg?logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![CI/CD Pipeline](https://img.shields.io/badge/Build-Passing-success.svg?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI/CD Pipeline](https://github.com/1himanshu1804442/NeuroGraph-ASD/actions/workflows/ci.yml/badge.svg)](https://github.com/1himanshu1804442/NeuroGraph-ASD/actions/workflows/ci.yml)
 
 <p align="center">
   <b>An end-to-end clinical decision-support framework fusing resting-state fMRI (rs-fMRI) functional connectomes with phenotypic patient profiles using Graph Attention Networks (GAT), GNNExplainer neuro-biomarker saliency, and interactive 3D WebGL glass brain rendering.</b>

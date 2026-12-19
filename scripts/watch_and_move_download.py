@@ -1,7 +1,7 @@
 """
 Automated Watcher & Relocator.
 Monitors the background Zenodo dataset download, and as soon as it reaches 100%,
-automatically moves a copy directly into the user's Windows Downloads directory (C:\\Users\\hy180\\Downloads).
+automatically moves a copy directly into the current user's Downloads directory.
 """
 
 import os
@@ -9,7 +9,8 @@ import time
 import shutil
 
 SOURCE_PATH = os.path.abspath("data/zenodo/Resources_for_Experiments.rar")
-DOWNLOADS_DIR = os.path.expanduser(r"C:\Users\hy180\Downloads")
+# Build the Downloads path dynamically so it works on any user account or OS.
+DOWNLOADS_DIR = os.path.join(os.path.expanduser("~"), "Downloads")
 DEST_PATH = os.path.join(DOWNLOADS_DIR, "Resources for Experiments.rar")
 LOG_PATH = os.path.abspath("data/zenodo/move_watcher.log")
 

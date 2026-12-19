@@ -1,6 +1,6 @@
 # Multi-stage Dockerfile for NeuroGraph-ASD FastAPI Backend
 # We use Python 3.11 slim image for a lightweight container footprint.
-FROM python:3.11-slim as base
+FROM python:3.11-slim AS base
 
 # Set working directory inside the container
 WORKDIR /app

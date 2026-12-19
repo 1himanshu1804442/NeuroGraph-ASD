@@ -93,3 +93,10 @@ logs/
 *.db
 backend-spring/*.db
 .system_generated/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key

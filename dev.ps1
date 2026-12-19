@@ -63,10 +63,13 @@ if (-not $ForceH2) {
                 if ($existingContainer -eq "neurograph-postgres") {
                     & docker start neurograph-postgres | Out-Null
                 } else {
+                    $pgUser = if ($env:POSTGRES_USER) { $env:POSTGRES_USER } else { "neurograph" }
+                    $pgPass = if ($env:POSTGRES_PASSWORD) { $env:POSTGRES_PASSWORD } else { "neurograph123" }
+                    $pgDb = if ($env:POSTGRES_DB) { $env:POSTGRES_DB } else { "neurograph_asd_db" }
                     & docker run -d --name neurograph-postgres `
-                        -e POSTGRES_USER=neurograph `
-                        -e POSTGRES_PASSWORD=neurograph123 `
-                        -e POSTGRES_DB=neurograph_asd_db `
+                        -e "POSTGRES_USER=$pgUser" `
+                        -e "POSTGRES_PASSWORD=$pgPass" `
+                        -e "POSTGRES_DB=$pgDb" `
                         -p 5432:5432 `
                         postgres:16-alpine | Out-Null
                 }

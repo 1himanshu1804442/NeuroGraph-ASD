@@ -51,9 +51,9 @@ EXPOSE 8080
 ENV SPRING_PROFILES_ACTIVE=prod \
     JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom"
 
-# Healthcheck to verify Spring Boot gateway availability
+# Healthcheck to verify Spring Boot gateway availability (HealthController maps /api/v1/health)
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-    CMD curl -f http://localhost:8080/api/health || exit 1
+    CMD curl -f http://localhost:8080/api/v1/health || exit 1
 
 # Start the Spring Boot Gateway service
 ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar /app/neurograph-backend.jar"]
